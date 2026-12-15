@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beaver Command – Brand dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f58214'/%3E%3Ctext x='16' y='22.5' font-family='Arial' font-weight='800' font-size='18' text-anchor='middle' fill='%23111'%3EB%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="p.css">
+<style>
+.dash{display:grid;gap:16px}
+.k6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.k6 .card{padding:14px}
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.bars div{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:13px;margin:9px 0}
+.bars i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--or),var(--gold))}
+.dh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:4px}
+.rep{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:40;align-items:center;justify-content:center;padding:16px}
+.rep.on{display:flex}
+.rep .card{max-width:620px;width:100%;max-height:88vh;overflow:auto;background:#fff;color:#16130f}
+.rep h3{margin-bottom:2px}.rep p,.rep li{font-size:14px;line-height:1.75}.rep ul{padding-left:18px;margin:8px 0}
+svg text{font-family:Inter,sans-serif}
+@media (max-width:980px){.k6{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}}
+@media (max-width:560px){.k6{grid-template-columns:repeat(2,1fr)}.bars div{grid-template-columns:86px 1fr 60px}}
+</style>
+</head>
+<body>
+
+<div class="hero" style="padding-bottom:24px"><div class="w" style="position:relative">
+  <span class="eyebrow">Beaver Command</span>
+  <h1>Your whole country<br>on <em>one screen.</em></h1>
+  <p class="lead">Store, marketplaces, dealers, ads, support and anti-fake data in one live dashboard. One tap switches it to Chinese for head office, and a weekly report writes itself.</p>
+</div></div>
+
+<section style="padding-top:0"><div class="w">
+<div class="screen dash" id="dash">
+  <div class="dh"><div><b data-t="title" style="font-size:18px"></b><div class="mut" style="font-size:13px" data-t="period"></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="tabs"><button class="on" onclick="setL('en',this)">English</button><button onclick="setL('zh',this)">中文</button></div><button class="btn sm" onclick="report()" data-t="report"></button></div></div>
+  <div class="k6" id="kpi"></div>
+  <div class="two">
+    <div class="card"><b data-t="rev"></b><div class="mut" style="font-size:12px" data-t="revs"></div><div id="chart" style="margin-top:8px"></div></div>
+    <div class="card"><b data-t="chan"></b><div class="bars" id="chan"></div></div>
+  </div>
+  <div class="two">
+    <div class="card tw"><b data-t="cities"></b><table style="margin-top:8px"><thead><tr><th data-t="city"></th><th class="num" data-t="sales"></th><th class="num" data-t="dealers"></th><th class="num" data-t="fakes"></th><th data-t="trend"></th></tr></thead><tbody id="ct"></tbody></table></div>
+    <div class="card tw"><b data-t="top"></b><table style="margin-top:8px"><thead><tr><th data-t="product"></th><th class="num" data-t="units"></th><th class="num" data-t="stock"></th></tr></thead><tbody id="tp"></tbody></table></div>
+  </div>
+  <div class="two">
+    <div class="card tw"><b data-t="ads"></b><table style="margin-top:8px"><thead><tr><th data-t="camp"></th><th class="num" data-t="spend"></th><th class="num" data-t="chats"></th><th class="num" data-t="orders"></th><th class="num">ROAS</th></tr></thead><tbody id="ad"></tbody></table></div>
+    <div class="card"><b data-t="sup"></b><div class="bars" id="sup"></div></div>
+  </div>
+</div>
+</div></section>
+
+<div class="rep" id="rep" onclick="if(event.target===this)this.classList.remove('on')"><div class="card" id="repc"></div></div>
+
+<script src="data.js"></script>
+<script>
+shell("command.html");
+let L="en";
+const D={
+en:{title:"Amperra Pakistan",period:"Week 50 · 8–14 Dec 2026 · live",report:"Weekly report",rev:"Revenue, last 12 weeks",revs:"PKR, all channels",chan:"Sales by channel",cities:"Cities",city:"City",sales:"Sales",dealers:"Dealers",fakes:"Fakes",trend:"Trend",top:"Top products",product:"Product",units:"Units",stock:"Stock",ads:"Ads this week",camp:"Campaign",spend:"Spend",chats:"Chats",orders:"Orders",sup:"Support this week",
+k:["Revenue","Orders","Active dealers","Ad return","Avg reply","Fakes caught"],ch:["Dealers","Own store","DarazMall","PriceOye"],
+sp:["Chats","Solved by Assist","Sent to a person","Complaints open"],camps:["Launch · PowerGo 10K","Load-shedding · Reels","Retarget · cart","Dealer search"]},
+zh:{title:"Amperra 巴基斯坦",period:"第50周 · 2026年12月8日–14日 · 实时",report:"周报",rev:"近12周收入",revs:"巴基斯坦卢比，全部渠道",chan:"各渠道销售",cities:"城市",city:"城市",sales:"销售额",dealers:"经销商",fakes:"假货",trend:"趋势",top:"畅销产品",product:"产品",units:"销量",stock:"库存",ads:"本周广告",camp:"广告活动",spend:"花费",chats:"咨询",orders:"订单",sup:"本周客服",
+k:["收入","订单","活跃经销商","广告回报","平均回复","拦截假货"],ch:["经销商","官方商城","DarazMall","PriceOye"],
+sp:["咨询","自动解决","转人工","未结投诉"],camps:["上市 · PowerGo 10K","停电主题 · 短视频","再营销 · 购物车","经销商搜索"]}};
+const W=[1.9,2.3,2.2,2.8,3.1,3.0,3.6,4.1,3.9,4.6,5.2,5.8];
+function setL(l,b){L=l;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.getElementById("dash").classList.toggle("zh",l==="zh");draw()}
+function draw(){
+  const t=D[L];document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  const kv=[["Rs 5.8M","+11.5%"],["1,342","+9.8%"],["46","+4"],["4.6×","+0.3"],["38 s","−6 s"],["147","−12%"]];
+  document.getElementById("kpi").innerHTML=kv.map((v,i)=>`<div class="card kpi"><span>${t.k[i]}</span><b class="num">${v[0]}</b><i class="ok">${v[1]}</i></div>`).join("");
+  const w=560,h=190,p=28,mx=6.5,x=i=>p+i*(w-p*2)/(W.length-1),y=v=>h-p-(v/mx)*(h-p*2);
+  const pts=W.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+  document.getElementById("chart").innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="100%"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f58214" stop-opacity=".35"/><stop offset="1" stop-color="#f58214" stop-opacity="0"/></linearGradient></defs>
+  ${[0,2,4,6].map(v=>`<line x1="${p}" x2="${w-p}" y1="${y(v)}" y2="${y(v)}" stroke="#2c2824"/><text x="${p-6}" y="${y(v)+4}" font-size="10" fill="#a89f94" text-anchor="end">${v}M</text>`).join("")}
+  <polygon points="${x(0)},${y(0)} ${pts} ${x(W.length-1)},${y(0)}" fill="url(#ga)"/><polyline points="${pts}" fill="none" stroke="#f58214" stroke-width="2.5" stroke-linejoin="round"/>
+  ${W.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===W.length-1?4.5:2.5}" fill="${i===W.length-1?"#ffb83c":"#f58214"}"/>`).join("")}
+  ${W.map((v,i)=>i%2===1||i===W.length-1?`<text x="${x(i)}" y="${h-8}" font-size="10" fill="#a89f94" text-anchor="middle">W${39+i}</text>`:"").join("")}
+  <text x="${x(W.length-1)-6}" y="${y(W[11])-10}" font-size="12" font-weight="700" fill="#f2ede6" text-anchor="end">Rs 5.8M</text></svg>`;
+  const cv=[2.55,1.62,1.24,.39];document.getElementById("chan").innerHTML=cv.map((v,i)=>`<div><span>${t.ch[i]}</span><i style="width:${v/2.55*100}%"></i><span class="num" style="text-align:right">Rs ${v}M</span></div>`).join("");
+  const cities=[["Karachi","Rs 1.92M",14,58,"▲"],["Lahore","Rs 1.81M",16,41,"▲"],["Islamabad","Rs 0.86M",7,9,"▲"],["Faisalabad","Rs 0.41M",4,7,"▬"],["Rawalpindi","Rs 0.38M",3,6,"▲"],["Peshawar","Rs 0.22M",0,26,"▼"]];
+  document.getElementById("ct").innerHTML=cities.map(c=>`<tr><td>${c[0]}</td><td class="num">${c[1]}</td><td class="num">${c[2]}</td><td class="num bad">${c[3]}</td><td class="${c[4]==="▲"?"ok":c[4]==="▼"?"bad":"mut"}">${c[4]}</td></tr>`).join("");
+  document.getElementById("tp").innerHTML=[...PRODUCTS].sort((a,b)=>b.sold-a.sold).slice(0,5).map(p=>`<tr><td>${p.name}</td><td class="num">${p.sold.toLocaleString()}</td><td class="num ${p.stock<100?"bad":""}">${p.stock}</td></tr>`).join("");
+  const ads=[["Rs 182K",1240,214,"5.3×"],["Rs 146K",980,151,"4.4×"],["Rs 64K",310,88,"6.1×"],["Rs 38K",420,22,"2.2×"]];
+  document.getElementById("ad").innerHTML=ads.map((a,i)=>`<tr><td>${t.camps[i]}</td><td class="num">${a[0]}</td><td class="num">${a[1].toLocaleString()}</td><td class="num">${a[2]}</td><td class="num ${parseFloat(a[3])>=4?"ok":""}">${a[3]}</td></tr>`).join("");
+  const sv=[4210,3452,758,23];document.getElementById("sup").innerHTML=sv.map((v,i)=>`<div><span>${t.sp[i]}</span><i style="width:${Math.max(v/4210*100,3)}%;${i===3?"background:var(--bad)":""}"></i><span class="num" style="text-align:right">${v.toLocaleString()}</span></div>`).join("");
+}
+function report(){
+  const zh=L==="zh";
+  document.getElementById("repc").innerHTML=zh?`<span class="tag">第50周 · 2026年12月8日–14日</span><h3>Amperra 巴基斯坦 · 周报</h3><p style="color:#6f675d">致：总部 · 由 Beaver 提交</p>
+  <ul><li><b>收入 580万卢比</b>，环比 +11.5%，连续第6周增长。</li><li><b>订单 1,342 笔</b>；经销商渠道占 44%，官方商城占 28%。</li><li>新增 <b>4 家经销商</b>（卡拉奇 2 家、拉合尔 1 家、拉瓦尔品第 1 家），共 46 家。</li><li>广告回报 <b>4.6 倍</b>；“停电主题”短视频带来 151 笔订单。</li><li>Beaver Verify 拦截 <b>147 件假货</b>，白沙瓦最多，建议下周签约当地经销商。</li><li>PowerGo 20K 与 USB-C 扩展坞库存偏低，建议本周补货。</li></ul>
+  <p><b>下周计划：</b>白沙瓦经销商签约；PowerGo 20K 补货；启动 Safe Swap 旧充电器换新活动（拉合尔 Hafeez Centre）。</p>
+  <button class="btn full" style="margin-top:12px" onclick="document.getElementById('rep').classList.remove('on');toast('报告已发送至总部')">发送至总部</button>`
+  :`<span class="tag">Week 50 · 8–14 Dec 2026</span><h3>Amperra Pakistan · Weekly report</h3><p style="color:#6f675d">To: Head office · From: Beaver</p>
+  <ul><li><b>Revenue Rs 5.8M</b>, up 11.5% on last week, the sixth week of growth.</li><li><b>1,342 orders</b>; dealers 44%, own store 28%.</li><li><b>4 new dealers</b> (Karachi 2, Lahore 1, Rawalpindi 1), 46 in total.</li><li>Ads returned <b>4.6×</b>; the load-shedding Reels brought 151 orders.</li><li>Beaver Verify caught <b>147 fakes</b>, most in Peshawar. We'll sign a Peshawar dealer next week.</li><li>PowerGo 20K and the USB-C hub are running low. Restock this week.</li></ul>
+  <p><b>Next week:</b> sign a Peshawar dealer; restock PowerGo 20K; start Safe Swap charger trade-in at Hafeez Centre, Lahore.</p>
+  <button class="btn full" style="margin-top:12px" onclick="document.getElementById('rep').classList.remove('on');toast('Report sent to head office')">Send to head office</button>`;
+  document.getElementById("repc").classList.toggle("zh",zh);document.getElementById("rep").classList.add("on");
+}
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beaver Store – Online store for Pakistan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f58214'/%3E%3Ctext x='16' y='22.5' font-family='Arial' font-weight='800' font-size='18' text-anchor='middle' fill='%23111'%3EB%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="p.css">
+<style>
+.shop{background:#f6f3ee;color:#16130f;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.shop .top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#fff;border-bottom:1px solid #e6e0d7;gap:10px}
+.shop .top b{letter-spacing:.14em}
+.shop .lang button{background:#eee8df;border:0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.shop .lang button.on{background:#16130f;color:#fff}
+.bar{background:#16130f;color:#ffb83c;font-size:13px;font-weight:600;text-align:center;padding:8px}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:20px}
+.it{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;border:1px solid #ece6dd}
+.it .pic{background:#f1ede6;border-radius:12px;display:grid;place-items:center;height:130px;margin-bottom:12px}
+.it h4{font-size:16px}
+.it .s{font-size:13px;color:#6f675d;flex:1}
+.it .pr{font-weight:800;font-size:18px;margin:10px 0}
+.it button{background:#f58214;border:0;border-radius:999px;padding:10px;font-weight:700;cursor:pointer;color:#120a02}
+.cartb{position:relative;background:#16130f;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:14px}
+.cartb i{font-style:normal;background:#f58214;color:#111;border-radius:999px;padding:0 7px;margin-left:6px}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:40;justify-content:flex-end}
+.drawer.on{display:flex}
+.panel{background:#fff;color:#16130f;width:min(420px,100%);height:100%;overflow:auto;padding:22px}
+.panel input,.panel select{background:#f6f3ee;border-color:#e6e0d7;color:#16130f}
+.panel label{color:#6f675d}
+.line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;font-size:14px;gap:10px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.pay label{margin:0;border:1px solid #e6e0d7;border-radius:12px;padding:12px;cursor:pointer;color:#16130f;font-weight:600;font-size:14px}
+.pay input{display:none}
+.pay label:has(input:checked){border-color:#f58214;background:#fff4e8}
+.track{display:grid;gap:0;margin:16px 0}
+.track div{display:flex;gap:12px;align-items:flex-start;padding-bottom:16px;position:relative;font-size:14px}
+.track div:before{content:"";flex:0 0 14px;height:14px;border-radius:50%;background:#ddd;margin-top:4px;z-index:1}
+.track div.d:before{background:#3ecf8e}
+.track div:after{content:"";position:absolute;left:6px;top:18px;bottom:0;width:2px;background:#eee}
+.track div:last-child:after{display:none}
+[dir=rtl] .it,[dir=rtl] .top{direction:rtl}
+@media (max-width:880px){.items{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.items{grid-template-columns:1fr 1fr;gap:10px;padding:12px}.it{padding:10px}.it .pic{height:96px}.it h4{font-size:14px}}
+</style>
+</head>
+<body>
+
+<div class="hero" style="padding-bottom:28px"><div class="w" style="position:relative">
+  <span class="eyebrow">Beaver Store</span>
+  <h1>Sell online the way <em>Pakistan buys.</em></h1>
+  <p class="lead">Cash on delivery, JazzCash, Easypaisa and cards. Urdu and English. Every order booked with the courier and tracked automatically. Your brand's store, live in two weeks.</p>
+</div></div>
+
+<section style="padding-top:0"><div class="w">
+  <div class="shop" id="shop">
+    <div class="top"><b>AMPERRA</b><div style="display:flex;gap:8px;align-items:center"><div class="lang"><button class="on" onclick="setLang('en')">EN</button><button onclick="setLang('ur')">اردو</button></div><button class="cartb" onclick="openCart()"><span id="cl">Cart</span><i id="cn">0</i></button></div></div>
+    <div class="bar" id="bar">Free delivery over Rs 3,000 · Cash on delivery all over Pakistan · 2-year warranty</div>
+    <div class="items" id="items"></div>
+  </div>
+  <div class="grid g4" style="margin-top:22px">
+    <div class="card"><h3>COD first</h3><p class="mut">Most Pakistani buyers pay cash at the door. Built in from day one.</p></div>
+    <div class="card"><h3>Courier auto-booking</h3><p class="mut">TCS, Leopards, PostEx or Trax booked and tracked as soon as an order lands.</p></div>
+    <div class="card"><h3>Order confirmation</h3><p class="mut">Every COD order is confirmed on WhatsApp before dispatch, so fewer returns.</p></div>
+    <div class="card"><h3>Marketplaces too</h3><p class="mut">Same products and stock on DarazMall and PriceOye.</p></div>
+  </div>
+</div></section>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeCart()"><div class="panel" id="panel"></div></div>
+
+<script src="data.js"></script>
+<script>
+shell("store.html");
+let L="en";const cart={};
+const T={en:{add:"Add to cart",cart:"Cart",bar:"Free delivery over Rs 3,000 · Cash on delivery all over Pakistan · 2-year warranty"},
+ur:{add:"کارٹ میں ڈالیں",cart:"کارٹ",bar:"3,000 روپے سے زیادہ پر مفت ڈیلیوری · پورے پاکستان میں کیش آن ڈیلیوری · 2 سال وارنٹی"}};
+function setLang(l){L=l;document.querySelectorAll(".lang button").forEach((b,i)=>b.classList.toggle("on",(i===0)===(l==="en")));
+  document.getElementById("shop").dir=l==="ur"?"rtl":"ltr";const bar=document.getElementById("bar");bar.textContent=T[l].bar;bar.className="bar"+(l==="ur"?" ur":"");document.getElementById("cl").textContent=T[l].cart;draw()}
+function draw(){document.getElementById("items").innerHTML=PRODUCTS.map(p=>`<div class="it"><div class="pic">${prodImg(p.img,96)}</div><h4 class="${L==="ur"?"ur":""}">${L==="ur"?p.ur:p.name}</h4><div class="s">${p.spec}</div><div class="pr num">${rs(p.price)}</div><button class="${L==="ur"?"ur":""}" style="${L==="ur"?"line-height:1.6":""}" onclick="add('${p.id}')">${T[L].add}</button></div>`).join("")}
+function add(id){cart[id]=(cart[id]||0)+1;count();toast("Added to cart")}
+function count(){document.getElementById("cn").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function total(){return Object.entries(cart).reduce((s,[id,q])=>s+PRODUCTS.find(p=>p.id===id).price*q,0)}
+function openCart(){document.getElementById("drawer").classList.add("on");panel()}
+function closeCart(){document.getElementById("drawer").classList.remove("on")}
+function setQ(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];count();panel()}
+function panel(){
+  const ids=Object.keys(cart),t=total(),ship=t>=3000||t===0?0:250;
+  let h=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0">Your cart</h3><button class="qty" style="border:0;background:none;font-size:22px;cursor:pointer" onclick="closeCart()">×</button></div>`;
+  if(!ids.length){h+=`<p style="color:#6f675d">Your cart is empty.</p>`;document.getElementById("panel").innerHTML=h;return}
+  h+=ids.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return `<div class="line"><div>${p.name}<div style="color:#6f675d;font-size:12px">${rs(p.price)}</div></div><div class="qty"><button onclick="setQ('${id}',-1)">−</button> ${cart[id]} <button onclick="setQ('${id}',1)">+</button></div></div>`}).join("");
+  h+=`<div class="line"><span>Delivery</span><span>${ship?rs(ship):"Free"}</span></div><div class="line" style="font-weight:800;font-size:16px"><span>Total</span><span class="num">${rs(t+ship)}</span></div>
+  <label>Full name</label><input id="n" placeholder="Name"><label>Mobile (WhatsApp)</label><input id="m" placeholder="03xx-xxxxxxx" inputmode="tel">
+  <label>City</label><select id="c"><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option><option>Peshawar</option></select>
+  <label>Address</label><input id="a" placeholder="House, street, area">
+  <label>Payment</label><div class="pay"><label><input type="radio" name="pm" value="Cash on delivery" checked>Cash on delivery</label><label><input type="radio" name="pm" value="JazzCash">JazzCash</label><label><input type="radio" name="pm" value="Easypaisa">Easypaisa</label><label><input type="radio" name="pm" value="Card">Debit / credit card</label></div>
+  <button class="btn full" style="margin-top:18px" onclick="place(${t+ship})">Place order · ${rs(t+ship)}</button>`;
+  document.getElementById("panel").innerHTML=h;
+}
+function place(t){
+  const n=document.getElementById("n").value.trim(),m=document.getElementById("m").value.replace(/\D/g,""),c=document.getElementById("c").value,a=document.getElementById("a").value.trim(),pm=document.querySelector("input[name=pm]:checked").value;
+  if(n.length<2||m.length<10||a.length<4){toast("Please fill name, mobile and address");return}
+  const no="AMP-"+(Math.floor(Math.random()*90000)+10000),cr=c==="Karachi"?"TCS":c==="Lahore"?"Leopards":"PostEx",tr=cr.slice(0,3).toUpperCase()+(Math.floor(Math.random()*9e8)+1e8);
+  for(const k in cart)delete cart[k];count();
+  document.getElementById("panel").innerHTML=`<div style="text-align:center;padding:20px 0"><div style="width:64px;height:64px;border-radius:50%;background:#3ecf8e;display:grid;place-items:center;margin:0 auto 12px;font-size:30px;font-weight:800">✓</div><h3>Order placed</h3><p style="color:#6f675d">Thank you, ${n.split(" ")[0]}. A WhatsApp confirmation is on its way.</p></div>
+  <div class="line"><span>Order</span><b>${no}</b></div><div class="line"><span>Payment</span><span>${pm}</span></div><div class="line"><span>Amount</span><span>${rs(t)}</span></div><div class="line"><span>Courier</span><span>${cr} · ${tr}</span></div>
+  <div class="track"><div class="d">Order received</div><div class="d">Confirmed on WhatsApp</div><div>Booked with ${cr}</div><div>Out for delivery in ${c}</div><div>Delivered${pm==="Cash on delivery"?" · cash collected":""}</div></div>
+  <button class="btn full" onclick="closeCart()">Continue shopping</button>`;
+}
+draw();
+</script>
+</body>
+</html>
