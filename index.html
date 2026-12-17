@@ -468,27 +468,6 @@ details[open] p{animation:fadein .4s ease}
   </div>
 </div></section>
 
-<section class="alt"><div class="w">
-  <span class="eyebrow">3D</span>
-  <h2>Product shots and scenes, built in 3D.</h2>
-  <p class="sub">No studio, no photo shoot. Any angle, any light, any background, and the same product in every ad.</p>
-  <div class="w3">
-    <figure class="s1"><div class="tilt" id="tilt" data-turn="1">
-        <div class="tilt-in"><img src="turn/turn-12.jpg" alt="3D render of an amber serum bottle with a dropper on a stone plinth" loading="lazy" width="720" height="1280"><span class="sheen"></span><span class="sweep"></span></div>
-        <span class="fchip c1">Any angle</span><span class="fchip c2">Studio light</span><span class="fchip c3">Any background</span>
-      </div>
-      <figcaption><b>Product shot</b>A skincare serum, made in 3D with no photo shoot. Move your mouse across it to turn the bottle.</figcaption></figure>
-    <figure class="s2"><div class="fly">
-        <canvas id="terr" aria-label="Animated flight over real mountain terrain from Gilgit to Bunji"></canvas>
-        <div class="hud">
-          <div class="hud-tl"><span class="rec">●</span> REAL TERRAIN<br><span class="gnd" id="flyg">GROUND 1,480 m</span></div>
-          <div class="hud-tr" id="flyc">35.920° N &nbsp;74.310° E</div>
-          <div class="hud-b"><span>Gilgit</span><div class="route"><i id="flyd"></i></div><span>Bunji</span></div>
-        </div>
-      </div>
-      <figcaption><b>Real landscape flyover</b>Mountains in northern Pakistan, built from real elevation and satellite data.</figcaption></figure>
-  </div>
-</div></section>
 
 <section><div class="w">
   <span class="eyebrow">Quality</span>
@@ -619,17 +598,6 @@ const demoRuns={
 /* fancy layer: spotlight on cards, scroll progress */
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card,.demo');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 const prog=document.getElementById('prog');addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.width=(m>0?scrollY/m*100:0)+'%'},{passive:true});
-/* serum tilt follows the mouse */
-const tilt=document.getElementById('tilt'),tin=tilt.querySelector('.tilt-in');
-/* real 3D turntable: 25 rendered frames, -36 to +36 degrees; the cursor turns the bottle */
-const TURN=tilt.dataset.turn==='1';const timg=tin.querySelector('img'),TN=25,tframes=[];let tcur=12,thover=false,tdir=1,tloaded=false;
-const tsrc=i=>`turn/turn-${String(i).padStart(2,'0')}.jpg`;
-const tload=()=>{if(tloaded)return;tloaded=true;for(let i=0;i<TN;i++){const im=new Image();im.src=tsrc(i);tframes.push(im)}};
-const tshow=i=>{i=Math.max(0,Math.min(TN-1,Math.round(i)));if(i!==tcur){tcur=i;timg.src=tsrc(i)}};
-if(TURN)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tload()}),{rootMargin:'300px'}).observe(tilt);
-tilt.addEventListener('pointermove',e=>{if(RM)return;thover=true;const r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(TURN){tshow(x*(TN-1));tin.style.transform=`rotateX(${(.5-y)*6}deg)`}else tin.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*10}deg)`;tin.style.setProperty('--mx',x*100+'%');tin.style.setProperty('--my',y*100+'%')});
-tilt.addEventListener('pointerleave',()=>{thover=false;tin.style.transform=''});
-if(!RM)setInterval(()=>{if(thover||!tloaded)return;let n=tcur+tdir;if(n<=0||n>=TN-1)tdir=-tdir;tshow(n)},140);
 /* voice demo */
 demoRuns['d-voice']=(()=>{
   const st=document.getElementById('d-voice'),langs=[...st.querySelectorAll('.langs span')],sls=[...st.querySelectorAll('.sl i')],
@@ -679,6 +647,5 @@ demoRuns['d-voice']=(()=>{
 const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){demoRuns[e.target.id]();dio.unobserve(e.target)}}),{threshold:.35});
 Object.keys(demoRuns).forEach(id=>dio.observe(document.getElementById(id)));
 </script>
-<script src="terrain.js" defer></script>
 </body>
 </html>
