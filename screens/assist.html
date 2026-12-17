@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beaver Assist – WhatsApp, Messenger and Instagram replies</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f58214'/%3E%3Ctext x='16' y='22.5' font-family='Arial' font-weight='800' font-size='18' text-anchor='middle' fill='%23111'%3EB%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="p.css">
+<style>
+.ph{width:min(380px,100%);margin:0 auto;border-radius:34px;padding:10px;background:#1f2526;box-shadow:0 2px 6px rgba(32,43,41,.12)}
+.chat{border-radius:26px;overflow:hidden;background:#0b141a;display:flex;flex-direction:column;height:620px}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff}
+.ch .av{width:36px;height:36px;border-radius:50%;background:#174D40;display:grid;place-items:center;font-weight:800;color:#111}
+.ch small{display:block;opacity:.75;font-size:12px}
+.wa .ch{background:#1f2c34}.ms .ch{background:linear-gradient(90deg,#0a7cff,#a334fa)}.ig .ch{background:linear-gradient(90deg,#174D40,#dd2a7b,#8134af)}
+.ms .chat{background:#fff}.ig .chat{background:#000}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.45;white-space:pre-line}
+.m.u{align-self:flex-end;background:#005c4b;color:#e9edef;border-top-right-radius:4px}
+.m.b{align-self:flex-start;background:#202c33;color:#e9edef;border-top-left-radius:4px}
+.ms .m.u{background:#0a7cff;color:#fff}.ms .m.b{background:#f0f0f0;color:#111}
+.ig .m.u{background:#3797f0;color:#fff}.ig .m.b{background:#262626;color:#fff}
+.m.ur{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;line-height:2}
+.m small{display:block;font-size:10px;opacity:.6;text-align:right;margin-top:2px}
+.qr{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.qr button{background:transparent;border:1px solid #174D40;color:#2E7D5B;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer}
+.ms .qr button{color:#0a7cff;border-color:#0a7cff}
+.in{display:flex;gap:8px;padding:10px;background:rgba(255,255,255,.04)}
+.in input{border-radius:999px;background:#2a3942;border:0;color:#fff;padding:10px 14px}
+.ms .in input{background:#f0f0f0;color:#111}
+.in button{border:0;border-radius:50%;width:42px;height:42px;background:#00a884;color:#fff;font-weight:800;cursor:pointer;flex:0 0 42px}
+.typing{align-self:flex-start;color:#8696a0;font-size:12px;padding:0 4px}
+</style>
+</head>
+<body>
+
+<div class="hero" style="padding-bottom:24px"><div class="w prod-hero" style="position:relative">
+  <div>
+    <span class="eyebrow">Beaver Assist</span>
+    <h1>Every message answered.<br><em>Day and night.</em></h1>
+    <p class="lead">Your WhatsApp, Messenger and Instagram inboxes answered in Urdu, Roman Urdu and English. Prices, stock, nearest dealer, order status and warranty, in seconds. Complaints and big orders go straight to a person.</p>
+    <div class="feat">
+      <div>Answers in the customer's own language, including Roman Urdu</div>
+      <div>Knows live prices, stock, dealers and order status</div>
+      <div>Turns questions into orders with a checkout link</div>
+      <div>Hands over to your team with the full chat history</div>
+    </div>
+    <div class="tabs" style="margin-top:24px"><button class="on" onclick="ch(this,'wa')">WhatsApp</button><button onclick="ch(this,'ms')">Messenger</button><button onclick="ch(this,'ig')">Instagram</button></div>
+  </div>
+  <div class="ph wa" id="ph"><div class="chat">
+    <div class="ch"><div class="av">A</div><div><b>Amperra Pakistan</b><small id="st">online</small></div></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="qr" id="qr"></div>
+    <div class="in"><input id="t" placeholder="Type a message" onkeydown="if(event.key==='Enter')send()"><button onclick="send()">➤</button></div>
+  </div></div>
+</div></div>
+
+<section class="alt"><div class="w">
+  <div class="grid g4">
+    <div class="card kpi"><b class="num">38 sec</b><span>average first reply</span></div>
+    <div class="card kpi"><b class="num">82%</b><span>chats solved without a person</span></div>
+    <div class="card kpi"><b class="num">1 in 6</b><span>chats become an order</span></div>
+    <div class="card kpi"><b>3</b><span>languages: Urdu, Roman Urdu, English</span></div>
+  </div>
+</div></section>
+
+<script src="data.js"></script>
+<script>
+shell("assist.html");
+const M=document.getElementById("msgs");
+function ch(b,c){b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.getElementById("ph").className="ph "+c}
+const now=()=>new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+function add(txt,who){const d=document.createElement("div");d.className="m "+who+(/[\u0600-\u06FF]/.test(txt)?" ur":"");d.innerHTML=txt.replace(/</g,"&lt;")+`<small>${now()}</small>`;M.append(d);M.scrollTop=M.scrollHeight}
+function chips(a){document.getElementById("qr").innerHTML=a.map(x=>`<button onclick="say('${x.replace(/'/g,"\\'")}')">${x}</button>`).join("")}
+function say(x){document.getElementById("t").value=x;send()}
+function send(){const i=document.getElementById("t"),x=i.value.trim();if(!x)return;i.value="";add(x,"u");chips([]);
+  const t=document.createElement("div");t.className="typing";t.textContent="typing…";M.append(t);M.scrollTop=M.scrollHeight;document.getElementById("st").textContent="typing…";
+  setTimeout(()=>{t.remove();document.getElementById("st").textContent="online";const r=reply(x);add(r[0],"b");chips(r[1]||[])},700+Math.random()*600)}
+function reply(x){
+  const s=x.toLowerCase(),urS=/[\u0600-\u06FF]/.test(x),rom=/\b(kya|kitn|hai|hain|mein|mai|chahiye|kahan|kab|bhai|yar|yaar|ka|ki|ke|aap|dealer kahan|qeemat|rate)\b/.test(s);
+  const city=["lahore","karachi","islamabad","faisalabad","rawalpindi","multan","peshawar"].find(c=>s.includes(c))||(x.includes("لاہور")?"lahore":x.includes("کراچی")?"karachi":null);
+  const p=PRODUCTS.find(p=>s.includes(p.name.toLowerCase().split(" ").pop().toLowerCase())||(/buds|earbud/.test(s)&&p.id==="AMP-EB1")||(/watch/.test(s)&&p.id==="AMP-SW2")||(/65/.test(s)&&p.id==="AMP-GC65")||(/30w|30 w/.test(s)&&p.id==="AMP-GC30")||(/hub/.test(s)&&p.id==="AMP-HB7")||(/cable/.test(s)&&p.id==="AMP-CB2"));
+  if(urS){
+    if(/قیمت|ریٹ|پرائس/.test(x))return["بڈز ایئر کی قیمت 4,499 روپے ہے۔\nکیش آن ڈیلیوری پورے پاکستان میں۔\nآرڈر کرنا ہے؟",["Order link","Lahore dealer"]];
+    if(/ڈیلر|دکان/.test(x))return["لاہور میں ہمارے مستند ڈیلر:\nالمدینہ موبائلز، ہال روڈ\nحفیظ ٹیک پوائنٹ، حفیظ سینٹر",["Price of Buds Air"]];
+    return["السلام علیکم! میں قیمت، اسٹاک، قریبی ڈیلر، آرڈر اور وارنٹی میں مدد کر سکتا ہوں۔",["قیمت کیا ہے؟","ڈیلر کہاں ہے؟"]];
+  }
+  if(/order status|track|mera order|order kahan|parcel/.test(s))return[rom?"Apna order number bhej dein (jaise AMP-48213) — main abhi status bata deta hoon.":"Send me your order number (like AMP-48213) and I'll check it right away.",["AMP-48213"]];
+  if(/amp-\d{5}/.test(s))return[rom?"Order AMP-48213: Leopards ke saath book hai (LEO482190331).\nKal Lahore mein delivery. Rider aap ko call karega.":"Order AMP-48213 is booked with Leopards (LEO482190331).\nOut for delivery in Lahore tomorrow. The rider will call you.",["Talk to a person"]];
+  if(/fake|asli|original|genuine|naqli/.test(s))return[rom?"Box par QR code scan karein — foran pata chal jayega asli hai ya naqli.\nbeavercosmos.github.io/products/verify.html":"Scan the QR code on the box. It tells you instantly if it's genuine.\nbeavercosmos.github.io/products/verify.html",["Warranty"]];
+  if(/warrant|claim|kharab|not charging|kaam nahi/.test(s))return[rom?"Har product par 2 saal warranty hai. Box ka QR scan kar ke warranty register karein ya claim karein — ya kisi bhi dealer par drop kar dein.":"Every product has a 2-year warranty. Scan the QR on the box to register or claim, or drop it at any authorised dealer.",["Lahore dealer","Talk to a person"]];
+  if(city||/dealer|shop|dukan|store|kahan/.test(s)){const c=city||"lahore";const ds=DEALERS.filter(d=>d.city.toLowerCase()===c);
+    return[(rom?`${c[0].toUpperCase()+c.slice(1)} mein authorised dealers:\n`:`Authorised dealers in ${c[0].toUpperCase()+c.slice(1)}:\n`)+(ds.length?ds.map(d=>`• ${d.name}, ${d.area} · ${d.phone}`).join("\n"):(rom?"Abhi yahan dealer nahi — hum COD par ghar bhej dete hain.":"No dealer there yet — we deliver to your door with cash on delivery.")),["Price of Buds Air","Order link"]]}
+  if(/bulk|wholesale|100|50 pcs|corporate|dealer banna|dealership/.test(s))return[rom?"Bulk order ke liye main aap ko hamari sales team se mila deta hoon. 2 minute mein call aayegi.":"For bulk orders I'm connecting you to our sales team now. Expect a call within 2 minutes.",[]];
+  if(/person|human|agent|insaan|baat karni/.test(s))return[rom?"Theek hai, aap ki chat hamari team ko de di hai. Ek person thori dair mein reply karega.":"Done. A person from our team has your full chat and will reply shortly.",[]];
+  if(/order link|buy|order karna|lena hai|kharidna/.test(s))return[(rom?"Yeh raha order link (COD available):\n":"Here's your order link (cash on delivery available):\n")+"beavercosmos.github.io/products/store.html",["Order status"]];
+  if(p||/price|qeemat|rate|kitne|kitna|cost/.test(s)){const q=p||PRODUCTS[0];
+    return[(rom?`${q.name} (${q.spec}) ki qeemat ${rs(q.price)} hai.\nPoore Pakistan mein cash on delivery. ${q.stock} pieces stock mein.\nOrder karna hai?`:`${q.name} (${q.spec}) is ${rs(q.price)}.\nCash on delivery all over Pakistan. ${q.stock} in stock.\nShall I send the order link?`),["Order link","Lahore dealer","Is it original?"]]}
+  return[rom?"Assalam o alaikum! Main price, stock, nazdeeki dealer, order status aur warranty mein madad kar sakta hoon.":"Hi! I can help with prices, stock, your nearest dealer, order status and warranty.",["Price of Buds Air","Karachi dealer","Order status","Is it original?"]];
+}
+add("Assalam o alaikum! Welcome to Amperra Pakistan. How can I help?","b");
+chips(["Buds ki price kya hai?","Karachi dealer","Is it original?","Mera order kahan hai?","قیمت کیا ہے؟"]);
+</script>
+</body>
+</html>

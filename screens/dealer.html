@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beaver Dealer – Dealer portal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f58214'/%3E%3Ctext x='16' y='22.5' font-family='Arial' font-weight='800' font-size='18' text-anchor='middle' fill='%23111'%3EB%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="p.css">
+<style>
+.portal{max-width:880px}
+.qin{width:72px;padding:8px;text-align:center}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dl .card{padding:16px}
+.dl .card b{display:block}
+.low{color:var(--gold);font-size:12px;font-weight:700}
+@media (max-width:880px){.dl{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.dl{grid-template-columns:1fr}.hide-s{display:none}}
+</style>
+</head>
+<body>
+
+<div class="hero" style="padding-bottom:28px"><div class="w" style="position:relative">
+  <span class="eyebrow">Beaver Dealer</span>
+  <h1>Every shop in the country,<br><em>one portal.</em></h1>
+  <p class="lead">Dealers log in on their phone, see live stock and their own price, and order in seconds. They always know what they owe. You see every city, every order and every payment due.</p>
+</div></div>
+
+<section style="padding-top:0"><div class="w portal">
+  <div class="screen" id="app"></div>
+</div></section>
+
+<section class="alt" id="find"><div class="w">
+  <span class="eyebrow">Find an authorised dealer</span>
+  <h2>Buy genuine. Near you.</h2>
+  <div class="tabs" id="cities" style="margin:18px 0"></div>
+  <div class="dl" id="dl"></div>
+</div></section>
+
+<script src="data.js"></script>
+<script>
+shell("dealer.html");
+const app=document.getElementById("app");let me=null;const order={};
+function login(){app.innerHTML=`<div style="max-width:380px;margin:10px auto"><div style="text-align:center;margin-bottom:10px"><b style="letter-spacing:.12em">AMPERRA</b><div class="mut" style="font-size:14px">Dealer login</div></div>
+<label>Dealer account</label><select id="acc">${DEALERS.map(d=>`<option value="${d.id}">${d.name} · ${d.area}</option>`).join("")}</select>
+<label>PIN</label><input id="pin" value="••••" type="password"><button class="btn full" style="margin-top:16px" onclick="enter()">Log in</button></div>`}
+function enter(){me=DEALERS.find(d=>d.id===document.getElementById("acc").value);portal()}
+function portal(){
+  app.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:16px"><div><b style="font-size:18px">${me.name}</b><div class="mut" style="font-size:14px">${me.area} · ${me.id}</div></div><button class="btn ghost sm" onclick="login()">Log out</button></div>
+  <div class="grid g3" style="margin-bottom:18px"><div class="card kpi" style="padding:14px"><b class="num ${me.due?"bad":"ok"}">${me.due?rs(me.due):"Rs 0"}</b><span>payment due</span></div><div class="card kpi" style="padding:14px"><b>${me.last}</b><span>last order</span></div><div class="card kpi" style="padding:14px"><b class="ok">Gold</b><span>dealer tier · 19% margin</span></div></div>
+  <div class="tabs" style="margin-bottom:12px"><button class="on" onclick="tab(this,'stock')">Order stock</button><button onclick="tab(this,'hist')">My orders</button><button onclick="tab(this,'pay')">Payments</button></div><div id="tb"></div>`;
+  stock();
+}
+function tab(b,t){b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");({stock,hist,pay})[t]()}
+function stock(){
+  document.getElementById("tb").innerHTML=`<div class="tw"><table><thead><tr><th>Product</th><th class="hide-s">Retail</th><th>Your price</th><th>In stock</th><th>Qty</th></tr></thead><tbody>${PRODUCTS.map(p=>`<tr><td><b>${p.name}</b><div class="mut" style="font-size:12px">${p.spec}</div></td><td class="num hide-s mut">${rs(p.price)}</td><td class="num"><b>${rs(p.dealer)}</b></td><td class="num">${p.stock}${p.stock<100?' <span class="low">low</span>':""}</td><td><input class="qin" type="number" min="0" step="5" value="${order[p.id]||0}" oninput="order['${p.id}']=+this.value;sum()"></td></tr>`).join("")}</tbody></table></div>
+  <div class="sum"><div><span class="mut">Order total</span><div id="ot" style="font-size:22px;font-weight:800" class="num">Rs 0</div></div><button class="btn" onclick="send()">Send order</button></div>`;sum();
+}
+function sum(){const t=PRODUCTS.reduce((s,p)=>s+(order[p.id]||0)*p.dealer,0);const e=document.getElementById("ot");if(e)e.textContent=rs(t)}
+function send(){const t=PRODUCTS.reduce((s,p)=>s+(order[p.id]||0)*p.dealer,0);if(!t){toast("Add a quantity first");return}
+  const no="DO-"+(Math.floor(Math.random()*9000)+1000);me.due+=t;me.last="Today";PRODUCTS.forEach(p=>order[p.id]=0);portal();
+  toast(`Order ${no} sent · ${rs(t)} · dispatch tomorrow`)}
+function hist(){const rows=[["DO-4471",me.last,"Buds Air × 40, Cable × 100",rs(218000),"Delivered"],["DO-4388","03 Dec","GaN 30W × 30, GaN 65W × 10",rs(126500),"Delivered"],["DO-4215","24 Nov","Watch S2 × 15",rs(110250),"Delivered"]];
+  document.getElementById("tb").innerHTML=`<div class="tw"><table><thead><tr><th>Order</th><th>Date</th><th class="hide-s">Items</th><th>Amount</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="hide-s mut">${r[2]}</td><td class="num">${r[3]}</td><td><span class="pill ok">${r[4]}</span></td></tr>`).join("")}</tbody></table></div>`}
+function pay(){document.getElementById("tb").innerHTML=`<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><div><span class="mut">Due now</span><div style="font-size:24px;font-weight:800" class="num ${me.due?"bad":"ok"}">${rs(me.due)}</div></div><button class="btn" onclick="toast('Payment link sent to ${me.phone}')">Pay by bank / JazzCash</button></div></div>
+  <div class="tw"><table><thead><tr><th>Date</th><th>Entry</th><th>Amount</th></tr></thead><tbody><tr><td>10 Dec</td><td>Bank transfer · HBL</td><td class="num ok">− ${rs(150000)}</td></tr><tr><td>03 Dec</td><td>Order DO-4388</td><td class="num">+ ${rs(126500)}</td></tr><tr><td>28 Nov</td><td>JazzCash</td><td class="num ok">− ${rs(80000)}</td></tr></tbody></table></div>`}
+login();
+const cities=["All",...new Set(DEALERS.map(d=>d.city))];
+function showC(c){document.querySelectorAll("#cities button").forEach(b=>b.classList.toggle("on",b.textContent===c));
+  document.getElementById("dl").innerHTML=DEALERS.filter(d=>c==="All"||d.city===c).map(d=>`<div class="card"><span class="pill ok" style="margin-bottom:8px">Authorised</span><b>${d.name}</b><div class="mut" style="font-size:14px">${d.area}</div><div style="font-size:14px;margin-top:6px">${d.phone}</div></div>`).join("")}
+document.getElementById("cities").innerHTML=cities.map(c=>`<button onclick="showC('${c}')">${c}</button>`).join("");showC("All");
+</script>
+</body>
+</html>

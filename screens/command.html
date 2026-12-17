@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beaver Command – Brand dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f58214'/%3E%3Ctext x='16' y='22.5' font-family='Arial' font-weight='800' font-size='18' text-anchor='middle' fill='%23111'%3EB%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="p.css">
+<style>
+.app{--s0:#0b0b0c;--s1:#121213;--s2:#18181a;--b1:#232326;--b2:#2e2e32;--t1:#ededef;--t2:#9b9ba1;--t3:#6b6b71;--acc:#6FB59A;--pos:#4cc38a;--neg:#f0716b;
+  background:var(--s0);border:1px solid var(--b1);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:220px 1fr;font-size:13px;color:var(--t1);box-shadow:0 50px 120px -60px rgba(0,0,0,.9)}
+.app *{font-variant-numeric:tabular-nums}
+.side{background:var(--s1);border-right:1px solid var(--b1);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.org{display:flex;align-items:center;gap:10px;padding:6px 8px 14px;border-bottom:1px solid var(--b1);margin-bottom:10px}
+.org i{width:28px;height:28px;border-radius:7px;background:#1f2a37;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;color:#cfd8e3}
+.org b{display:block;font-size:13px}.org span{font-size:11px;color:var(--t3)}
+.side a{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:7px;color:var(--t2);text-decoration:none;font-weight:500}
+.side a svg{width:15px;height:15px;flex:0 0 15px;opacity:.8}
+.side a:hover{background:var(--s2);color:var(--t1)}
+.side a.on{background:var(--s2);color:var(--t1);box-shadow:inset 0 0 0 1px var(--b1)}
+.side a .cnt{margin-left:auto;font-size:11px;background:var(--b1);color:var(--t2);border-radius:5px;padding:0 6px}
+.side .grp{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);padding:12px 9px 4px}
+.side .me{margin-top:auto;border-top:1px solid var(--b1);padding:12px 8px 2px;display:flex;gap:10px;align-items:center}
+.side .me i{width:26px;height:26px;border-radius:50%;background:#2a2a2e;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
+.main{min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--b1);flex-wrap:wrap}
+.crumb{color:var(--t3)}.crumb b{color:var(--t1);font-weight:600}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--t2);font-size:12px;margin-left:12px}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pos);box-shadow:0 0 0 0 rgba(76,195,138,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--s1);border:1px solid var(--b1);border-radius:8px;padding:2px}
+.seg button{background:none;border:0;color:var(--t2);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--s2);color:var(--t1);box-shadow:0 1px 0 rgba(255,255,255,.04),inset 0 0 0 1px var(--b2)}
+.ghostb{background:var(--s1);border:1px solid var(--b1);color:var(--t1);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.ghostb:hover{border-color:var(--b2)}
+.primb{background:var(--t1);color:#0b0b0c;border:0;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.body{padding:18px;display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--b1);border-radius:12px;background:var(--s1);overflow:hidden}
+.kp{padding:14px 16px;border-right:1px solid var(--b1);cursor:default}
+.kp:last-child{border-right:0}
+.kp .l{color:var(--t2);font-size:12px;display:flex;justify-content:space-between;align-items:center}
+.kp .v{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:6px 0 2px}
+.kp .d{font-size:11.5px;color:var(--t3)}
+.dp{font-weight:600;border-radius:5px;padding:1px 5px;margin-right:4px}
+.dp.up{color:var(--pos);background:rgba(76,195,138,.1)}.dp.dn{color:var(--neg);background:rgba(240,113,107,.1)}
+.kp svg{display:block;margin-top:8px}
+.pn{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:16px;min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.ph b{font-size:13.5px;font-weight:600}.ph span{color:var(--t3);font-size:12px;display:block;margin-top:2px}
+.lg{display:flex;gap:14px;font-size:11.5px;color:var(--t2)}
+.lg i{display:inline-block;width:10px;height:2px;margin-right:6px;vertical-align:middle;background:var(--acc)}
+.lg i.p{background:none;border-top:2px dashed #55555b}
+.r2{display:grid;grid-template-columns:1.75fr 1fr;gap:14px}
+.r3{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.chart{position:relative}
+.tip{position:absolute;pointer-events:none;background:#1e1e21;border:1px solid var(--b2);border-radius:9px;padding:9px 11px;font-size:12px;min-width:170px;box-shadow:0 12px 30px -10px rgba(0,0,0,.8);opacity:0;transition:opacity .12s;z-index:3}
+.tip .h{color:var(--t3);margin-bottom:6px}
+.tip div{display:flex;justify-content:space-between;gap:16px;margin:2px 0}
+.tip .s{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.mix{display:grid;grid-template-columns:1fr;gap:10px;justify-items:center}
+.mix svg{max-width:150px}.mix table{width:100%}
+.tb td.n,.tb td{white-space:nowrap}
+.kp .v{white-space:nowrap}
+.mix table td{padding:8px 4px;border-color:var(--b1)}
+.mix .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.feed{display:flex;flex-direction:column}
+.fe{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--b1);animation:fin .45s ease}
+.fe:last-child{border:0}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.fe i{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--s2);border:1px solid var(--b1)}
+.fe b{font-weight:600}.fe .m{color:var(--t3);font-size:11.5px}
+.fe .t{color:var(--t3);font-size:11.5px;white-space:nowrap}
+.tb{width:100%;border-collapse:collapse}
+.tb th{font-size:11px;text-transform:none;letter-spacing:0;color:var(--t3);font-weight:500;padding:8px 6px;border-bottom:1px solid var(--b1);text-align:left}
+.tb td{padding:10px 6px;border-bottom:1px solid var(--b1);vertical-align:middle}
+.tb tr:last-child td{border-bottom:0}
+.tb tbody tr:hover td{background:rgba(255,255,255,.018)}
+.tb .n{text-align:right}
+.share{display:flex;align-items:center;gap:8px}
+.share u{display:block;height:6px;border-radius:3px;background:#3a3a40;flex:0 0 auto;text-decoration:none}
+.share u.a{background:var(--acc)}
+.st{font-size:11px;font-weight:600;border-radius:5px;padding:2px 7px;white-space:nowrap}
+.st.ok{color:var(--pos);background:rgba(76,195,138,.1)}.st.lo{color:#f2b552;background:rgba(242,181,82,.1)}.st.cr{color:var(--neg);background:rgba(240,113,107,.1)}
+.src{display:flex;gap:16px;flex-wrap:wrap;color:var(--t3);font-size:11.5px;padding:2px 2px 0}
+.src span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pos);margin-right:6px;vertical-align:1px}
+.rep{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:40;align-items:center;justify-content:center;padding:16px}
+.rep.on{display:flex}
+.rep .card{max-width:620px;width:100%;max-height:88vh;overflow:auto;background:#fff;color:#16130f}
+.rep p,.rep li{font-size:14px;line-height:1.75}.rep ul{padding-left:18px;margin:8px 0}
+.zh{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",Inter,sans-serif}
+svg text{font-family:Inter,sans-serif}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.kp:nth-child(3){border-right:0}.kp:nth-child(n+4){border-top:1px solid var(--b1)}}
+@media (max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.r2,.r3{grid-template-columns:1fr}}
+@media (max-width:560px){.kpis{grid-template-columns:1fr 1fr}.kp{border-right:1px solid var(--b1)!important;border-top:1px solid var(--b1)}.kp:nth-child(2n){border-right:0!important}.kp:nth-child(-n+2){border-top:0}.kp:last-child{grid-column:span 2}.body{padding:12px}.kp .v{font-size:19px}.hide-s{display:none}.top{padding:10px 12px}}
+</style>
+</head>
+<body>
+
+<div class="hero" style="padding-bottom:26px"><div class="w" style="position:relative">
+  <span class="eyebrow">Beaver Command</span>
+  <h1>Your whole country<br>on <em>one screen.</em></h1>
+  <p class="lead">Store, marketplaces, dealers, ads, support and anti-fake data in one place, updated every few minutes. One click switches it to Chinese for head office.</p>
+</div></div>
+
+<section style="padding-top:0"><div class="w" style="max-width:1240px">
+<div class="app" id="app">
+  <aside class="side">
+    <div class="org"><i>AM</i><div><b>Amperra</b><span>Pakistan · PKR</span></div></div>
+    <a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span data-t="nOverview"></span></a>
+    <a href="store.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span data-t="nOrders"></span><em class="cnt" style="font-style:normal">38</em></a>
+    <a href="store.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg><span data-t="nProducts"></span></a>
+    <a href="dealer.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg><span data-t="nDealers"></span></a>
+    <div class="grp" data-t="gOps"></div>
+    <a href="verify.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span data-t="nVerify"></span></a>
+    <a href="assist.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span data-t="nSupport"></span><em class="cnt" style="font-style:normal">23</em></a>
+    <a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="nAds"></span></a>
+    <a href="#" onclick="report();return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h8l4 4v14H7z"/><path d="M11 12h5M11 16h5"/></svg><span data-t="nReports"></span></a>
+    <div class="me"><i>HO</i><div><b style="font-size:12px" data-t="meName"></b><div style="font-size:11px;color:var(--t3)" data-t="meRole"></div></div></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <div><span class="crumb">Amperra / <b data-t="nOverview"></b></span><span class="live" data-t="live"></span></div>
+      <div class="ctl">
+        <div class="seg" id="rng"><button data-r="7">7D</button><button data-r="30">30D</button><button data-r="90">90D</button></div>
+        <div class="seg" id="lng"><button data-l="en" class="on">EN</button><button data-l="zh">中文</button></div>
+        <button class="ghostb hide-s" onclick="toast(L==='zh'?'CSV 已导出':'CSV exported')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg><span data-t="export"></span></button>
+        <button class="primb" onclick="report()" data-t="report"></button>
+      </div>
+    </div>
+    <div class="body">
+      <div class="kpis" id="kpis"></div>
+      <div class="r2">
+        <div class="pn"><div class="ph"><div><b data-t="rev"></b><span id="revsub"></span></div><div class="lg"><span><i></i><span data-t="cur"></span></span><span><i class="p"></i><span data-t="prev"></span></span></div></div><div class="chart" id="chart"><div class="tip" id="tip"></div></div></div>
+        <div class="pn"><div class="ph"><div><b data-t="mix"></b><span data-t="mixs"></span></div></div><div class="mix" id="mix"></div></div>
+      </div>
+      <div class="r3">
+        <div class="pn"><div class="ph"><div><b data-t="cities"></b><span data-t="citiess"></span></div></div><div class="tw"><table class="tb" id="ct"></table></div></div>
+        <div class="pn"><div class="ph"><div><b data-t="act"></b><span data-t="acts"></span></div></div><div class="feed" id="feed"></div></div>
+      </div>
+      <div class="pn"><div class="ph"><div><b data-t="inv"></b><span data-t="invs"></span></div></div><div class="tw"><table class="tb" id="tp"></table></div></div>
+      <div class="src" id="src"></div>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<div class="rep" id="rep" onclick="if(event.target===this)this.classList.remove('on')"><div class="card" id="repc"></div></div>
+
+<script src="data.js"></script>
+<script>
+shell("command.html");
+let L="en",R=7;
+const T={
+en:{nOverview:"Overview",nOrders:"Orders",nProducts:"Products",nDealers:"Dealers",gOps:"Operations",nVerify:"Verify",nSupport:"Support",nAds:"Ads",nReports:"Reports",meName:"Head office",meRole:"View only",live:"Live · synced 2 min ago",export:"Export",report:"Weekly report",
+rev:"Net revenue",cur:"This period",prev:"Previous period",mix:"Sales by channel",mixs:"Share of net revenue",cities:"Cities",citiess:"Net revenue, share and fakes caught",act:"Live activity",acts:"Orders, dealers, scans and support",inv:"Inventory",invs:"Units sold and days of stock left at the current pace",
+k:["Net revenue","Orders","Avg order value","COD return rate","Fakes caught"],vs:"vs previous",
+ch:["Dealers","Own store","DarazMall","PriceOye"],
+th:{city:"City",rev:"Revenue",share:"Share",dealers:"Dealers",fakes:"Fakes",trend:"Trend",prod:"Product",sold:"Sold",stock:"In stock",cover:"Cover",status:"Status"},
+st:{ok:"Healthy",lo:"Reorder",cr:"Stock-out risk"},days:"days",
+src:["Own store","DarazMall","PriceOye","Dealer portal","Meta Ads","WhatsApp"],ago:["just now","s ago","m ago"],
+rng:{7:"8–14 Dec 2026",30:"15 Nov – 14 Dec 2026",90:"16 Sep – 14 Dec 2026"}},
+zh:{nOverview:"概览",nOrders:"订单",nProducts:"产品",nDealers:"经销商",gOps:"运营",nVerify:"防伪验证",nSupport:"客服",nAds:"广告",nReports:"报告",meName:"总部",meRole:"只读",live:"实时 · 2 分钟前同步",export:"导出",report:"周报",
+rev:"净收入",cur:"本期",prev:"上期",mix:"各渠道销售",mixs:"占净收入比例",cities:"城市",citiess:"净收入、占比及拦截假货",act:"实时动态",acts:"订单、经销商、扫码与客服",inv:"库存",invs:"按当前销售速度计算的销量与可售天数",
+k:["净收入","订单","客单价","货到付款退货率","拦截假货"],vs:"较上期",
+ch:["经销商","官方商城","DarazMall","PriceOye"],
+th:{city:"城市",rev:"收入",share:"占比",dealers:"经销商",fakes:"假货",trend:"趋势",prod:"产品",sold:"销量",stock:"库存",cover:"可售",status:"状态"},
+st:{ok:"正常",lo:"需补货",cr:"断货风险"},days:"天",
+src:["官方商城","DarazMall","PriceOye","经销商门户","Meta 广告","WhatsApp"],ago:["刚刚","秒前","分钟前"],
+rng:{7:"2026年12月8日–14日",30:"2026年11月15日–12月14日",90:"2026年9月16日–12月14日"}}};
+
+// deterministic noise
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+function series(n,start,end,amp,total){seed=n*31+7;const a=[];for(let i=0;i<n;i++){const base=start+(end-start)*i/(n-1);const wk=(i%7===4||i%7===5)?1.08:(i%7===6?.86:1);a.push(base*wk*(1+(rnd()-.5)*amp))}const s=a.reduce((x,y)=>x+y,0);return a.map(v=>Math.round(v*total/s))}
+const DS={
+7:{lab:["Mon 8","Tue 9","Wed 10","Thu 11","Fri 12","Sat 13","Sun 14"],cur:[781420,803150,768900,902330,871640,998210,686690],prev:[702110,735400,690220,801560,779300,881250,622870],
+  k:[[5812340,11.5],[1342,9.8],[4331,1.5],[6.8,-1.2],[147,-12.0]]},
+30:{k:[[22406900,18.2],[5214,15.1],[4297,2.7],[7.4,-0.9],[591,-8.1]]},
+90:{k:[[58930450,46.3],[13880,41.0],[4246,3.8],[8.1,-2.3],[1704,4.9]]}};
+(()=>{const d30=[];const s=new Date(2026,10,15);for(let i=0;i<30;i++){const x=new Date(s);x.setDate(s.getDate()+i);d30.push(x.getDate()+" "+x.toLocaleString("en-GB",{month:"short"}))}
+DS[30].lab=d30;DS[30].cur=series(30,560000,830000,.16,22406900);DS[30].prev=series(30,470000,700000,.16,18956600);
+DS[90].lab=Array.from({length:13},(_,i)=>"W"+(38+i));DS[90].cur=series(13,2900000,5800000,.08,58930450);DS[90].prev=series(13,2050000,3900000,.08,40280000)})();
+
+const fmtRs=v=>v>=1e6?"Rs "+(v/1e6).toFixed(2)+"M":v>=1e3?"Rs "+(v/1e3).toFixed(0)+"K":"Rs "+v;
+const fmtRsFull=v=>"Rs "+Math.round(v).toLocaleString("en-PK");
+function spark(a,w=120,h=28,col="#6FB59A",fill=true){const mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1;const p=a.map((v,i)=>[i*(w-2)/(a.length-1)+1,h-3-(v-mn)/r*(h-6)]);
+  const d=p.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");const id="g"+Math.random().toString(36).slice(2,7);
+  return `<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${fill?`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".18"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w-1} ${h} L1 ${h}Z" fill="url(#${id})"/>`:""}<path d="${d}" fill="none" stroke="${col}" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
+function delta(v,goodDown){const up=v>=0,good=goodDown?!up:up;return `<span class="dp ${good?"up":"dn"}">${up?"+":"−"}${Math.abs(v).toFixed(1)}${goodDown&&Math.abs(v)<5?" pts":"%"}</span>`}
+
+function kpis(){const t=T[L],d=DS[R],c=d.cur;
+  const sp=[c,c.map((v,i)=>v/4300*(1+((i*7)%5-2)*.01)),c.map((v,i)=>4250+((i*13)%9)*12),c.map((v,i)=>9-i*2.2/c.length+((i*5)%3)*.25),c.map((v,i)=>30-i*8/c.length+((i*11)%7))];
+  document.getElementById("kpis").innerHTML=d.k.map((k,i)=>{const val=i===0?fmtRsFull(k[0]):i===2?"Rs "+k[0].toLocaleString("en-PK"):i===3?k[0].toFixed(1)+"%":k[0].toLocaleString("en-PK");
+    const goodDown=i===3||i===4;const good=goodDown?k[1]<0:k[1]>=0;
+    return `<div class="kp"><div class="l">${t.k[i]}</div><div class="v" data-v="${k[0]}" data-i="${i}">${val}</div><div class="d">${delta(k[1],goodDown)}${t.vs}</div>${spark(sp[i],120,30,good?"#4cc38a":"#f0716b")}</div>`}).join("");
+  countUp()}
+function countUp(){document.querySelectorAll(".kp .v").forEach(e=>{const target=+e.dataset.v,i=+e.dataset.i,t0=performance.now();
+  const f=now=>{const p=Math.min((now-t0)/700,1),q=1-Math.pow(1-p,3),v=target*q;
+    e.textContent=i===0?fmtRsFull(v):i===2?"Rs "+Math.round(v).toLocaleString("en-PK"):i===3?v.toFixed(1)+"%":Math.round(v).toLocaleString("en-PK");if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+function chart(){const t=T[L],d=DS[R],el=document.getElementById("chart"),W=Math.max(el.clientWidth,280),H=250,pl=54,pr=12,pt=12,pb=28;
+  const mx=Math.max(...d.cur,...d.prev)*1.12,step=Math.pow(10,Math.floor(Math.log10(mx/4))),nice=Math.ceil(mx/4/step)*step,top=nice*4;
+  const x=i=>pl+i*(W-pl-pr)/(d.cur.length-1),y=v=>pt+(H-pt-pb)*(1-v/top);
+  const path=a=>a.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join(" ");
+  const every=Math.ceil(d.lab.length/(W<500?4:7));
+  document.getElementById("revsub").textContent=t.rng[R]+" · "+fmtRsFull(d.cur.reduce((a,b)=>a+b,0));
+  const svg=`<svg width="${W}" height="${H}" id="csvg" style="display:block">
+  <defs><linearGradient id="ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FB59A" stop-opacity=".22"/><stop offset="1" stop-color="#6FB59A" stop-opacity="0"/></linearGradient></defs>
+  ${[0,1,2,3,4].map(j=>`<line x1="${pl}" x2="${W-pr}" y1="${y(nice*j)}" y2="${y(nice*j)}" stroke="#232326" ${j?'stroke-dasharray="2 4"':""}/><text x="${pl-10}" y="${y(nice*j)+4}" font-size="11" fill="#6b6b71" text-anchor="end">${j?fmtRs(nice*j).replace("Rs ",""):"0"}</text>`).join("")}
+  ${d.lab.map((l,i)=>i%every===0||i===d.lab.length-1?`<text x="${x(i)}" y="${H-8}" font-size="11" fill="#6b6b71" text-anchor="${i===0?"start":i===d.lab.length-1?"end":"middle"}">${l}</text>`:"").join("")}
+  <path d="${path(d.prev)}" fill="none" stroke="#55555b" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="${path(d.cur)} L${x(d.cur.length-1)} ${y(0)} L${x(0)} ${y(0)}Z" fill="url(#ca)" opacity="0" id="carea"/>
+  <path d="${path(d.cur)}" fill="none" stroke="#6FB59A" stroke-width="2" stroke-linejoin="round" id="cline"/>
+  <line id="cx" y1="${pt}" y2="${H-pb}" stroke="#3a3a40" opacity="0"/><circle id="cd" r="4.5" fill="#0b0b0c" stroke="#6FB59A" stroke-width="2" opacity="0"/><circle id="cdp" r="3.5" fill="#0b0b0c" stroke="#77777d" stroke-width="1.5" opacity="0"/>
+  <rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent" id="chit"/></svg>`;
+  el.innerHTML=svg+'<div class="tip" id="tip"></div>';
+  const line=document.getElementById("cline"),len=line.getTotalLength();line.style.strokeDasharray=len;line.style.strokeDashoffset=len;line.getBoundingClientRect();
+  line.style.transition="stroke-dashoffset .9s cubic-bezier(.3,.7,.2,1)";line.style.strokeDashoffset=0;
+  const ar=document.getElementById("carea");ar.style.transition="opacity .6s .5s";requestAnimationFrame(()=>ar.style.opacity=1);
+  const tip=document.getElementById("tip"),hit=document.getElementById("chit");
+  const move=ev=>{const r=hit.getBoundingClientRect(),px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left,i=Math.max(0,Math.min(d.cur.length-1,Math.round(px/(r.width)*(d.cur.length-1))));
+    const cx=x(i);for(const [id,a] of [["cd",d.cur],["cdp",d.prev]]){const c=document.getElementById(id);c.setAttribute("cx",cx);c.setAttribute("cy",y(a[i]));c.setAttribute("opacity",1)}
+    const l=document.getElementById("cx");l.setAttribute("x1",cx);l.setAttribute("x2",cx);l.setAttribute("opacity",1);
+    const ch=(d.cur[i]/d.prev[i]-1)*100;
+    tip.innerHTML=`<div class="h">${d.lab[i]}</div><div><span><span class="s" style="background:#6FB59A"></span>${t.cur}</span><b>${fmtRsFull(d.cur[i])}</b></div><div><span><span class="s" style="background:#55555b"></span>${t.prev}</span><span>${fmtRsFull(d.prev[i])}</span></div><div style="margin-top:6px;padding-top:6px;border-top:1px solid #2e2e32"><span style="color:#9b9ba1">Δ</span>${delta(ch)}</div>`;
+    tip.style.opacity=1;const tx=cx+14+180>W?cx-194:cx+14;tip.style.left=tx+"px";tip.style.top="14px"};
+  hit.addEventListener("mousemove",move);hit.addEventListener("touchmove",move,{passive:true});hit.addEventListener("touchstart",move,{passive:true});
+  hit.addEventListener("mouseleave",()=>{tip.style.opacity=0;["cd","cdp","cx"].forEach(id=>document.getElementById(id).setAttribute("opacity",0))});
+}
+function mix(){const t=T[L],tot=DS[R].k[0][0],sh=[.44,.28,.21,.07],dl=[8.2,21.4,14.9,-3.1],col=["#6FB59A","#c9c9ce","#7c7c83","#46464c"];
+  let a=-90,arcs="";const r=52,C=2*Math.PI*r;sh.forEach((s,i)=>{arcs+=`<circle r="${r}" cx="75" cy="75" fill="none" stroke="${col[i]}" stroke-width="16" stroke-dasharray="${(s*C-2).toFixed(1)} ${C}" transform="rotate(${a} 75 75)"/>`;a+=s*360});
+  document.getElementById("mix").innerHTML=`<svg viewBox="0 0 150 150" width="100%">${arcs}<text x="75" y="71" text-anchor="middle" font-size="11" fill="#6b6b71">${L==="zh"?"合计":"Total"}</text><text x="75" y="89" text-anchor="middle" font-size="15" font-weight="700" fill="#ededef">${fmtRs(tot)}</text></svg>
+  <table class="tb"><tbody>${sh.map((s,i)=>`<tr><td><span class="sw" style="background:${col[i]}"></span>${t.ch[i]}</td><td class="n" style="color:#9b9ba1">${Math.round(s*100)}%</td><td class="n"><b>${fmtRs(tot*s)}</b></td><td class="n">${delta(dl[i])}</td></tr>`).join("")}</tbody></table>`}
+function cities(){const t=T[L],tot=DS[R].k[0][0],f=DS[R].k[4][0];
+  const C=[["Karachi",.33,14,.39,[3,4,4,5,5,6,7]],["Lahore",.31,16,.28,[3,3,4,5,6,6,7]],["Islamabad",.15,7,.06,[2,3,3,3,4,4,5]],["Faisalabad",.07,4,.05,[3,3,3,3,4,3,4]],["Rawalpindi",.065,3,.04,[2,2,3,3,3,4,4]],["Peshawar",.038,0,.18,[4,4,3,3,3,2,2]]];
+  const mx=.33;
+  document.getElementById("ct").innerHTML=`<thead><tr><th>${t.th.city}</th><th class="n">${t.th.rev}</th><th>${t.th.share}</th><th class="n hide-s">${t.th.dealers}</th><th class="n">${t.th.fakes}</th><th class="hide-s" style="width:90px">${t.th.trend}</th></tr></thead><tbody>${C.map((c,i)=>`<tr><td><b style="font-weight:600">${c[0]}</b></td><td class="n">${fmtRs(tot*c[1])}</td><td><div class="share"><u class="${i<2?"a":""}" style="width:${Math.round(c[1]/mx*70)}px"></u><span style="color:#9b9ba1">${(c[1]*100).toFixed(1)}%</span></div></td><td class="n hide-s">${c[2]||'<span class="st cr">0</span>'}</td><td class="n" style="color:${c[3]>.15?"#f0716b":"#9b9ba1"}">${Math.round(f*c[3])}</td><td class="hide-s">${spark(c[4],90,22,c[4][6]>=c[4][0]?"#4cc38a":"#f0716b",false)}</td></tr>`).join("")}</tbody>`}
+function inv(){const t=T[L],k=R/7;
+  document.getElementById("tp").innerHTML=`<thead><tr><th>${t.th.prod}</th><th class="n">${t.th.sold}</th><th class="n">${t.th.stock}</th><th class="n">${t.th.cover}</th><th>${t.th.status}</th></tr></thead><tbody>${[...PRODUCTS].sort((a,b)=>b.sold-a.sold).map(p=>{const sold=Math.round(p.sold/4*k),rate=p.sold/28,cov=Math.round(p.stock/rate),st=cov<9?"cr":cov<12?"lo":"ok";
+    return `<tr><td><div style="display:flex;align-items:center;gap:10px">${prodImg(p.img,28)}<div><b style="font-weight:600">${p.name}</b><div style="color:#6b6b71;font-size:11.5px">${p.id}</div></div></div></td><td class="n">${sold.toLocaleString("en-PK")}</td><td class="n">${p.stock.toLocaleString("en-PK")}</td><td class="n">${cov} ${t.days}</td><td><span class="st ${st}">${t.st[st]}</span></td></tr>`}).join("")}</tbody>`}
+// live feed
+const EV=[()=>{const p=PRODUCTS[Math.floor(rnd()*PRODUCTS.length)],c=["Lahore","Karachi","Islamabad","Multan","Faisalabad"][Math.floor(rnd()*5)];return["o",L==="zh"?`新订单 · ${c}`:`New order · ${c}`,`${p.name} · ${fmtRsFull(p.price)} · COD`]},
+()=>{const d=DEALERS[Math.floor(rnd()*DEALERS.length)];return["d",L==="zh"?"经销商订货":"Dealer order",`${d.name} · ${fmtRs(Math.round(80+rnd()*200)*1000)}`]},
+()=>{const c=["Karachi","Lahore","Rawalpindi"][Math.floor(rnd()*3)];return["v",L==="zh"?`正品验证 · ${c}`:`Genuine scan · ${c}`,L==="zh"?"已登记保修":"Warranty registered"]},
+()=>{const c=["Peshawar","Karachi"][Math.floor(rnd()*2)];return["f",L==="zh"?`发现假货 · ${c}`:`Fake flagged · ${c}`,L==="zh"?"复制码 · 63 次扫描":"Copied code · 63 scans"]},
+()=>["s",L==="zh"?"WhatsApp 咨询已解决":"WhatsApp chat solved",L==="zh"?"价格 + 最近经销商 · 41 秒":"Price + nearest dealer · 41 s"]];
+const ICO={o:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',d:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6v10H3z"/></svg>',v:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',f:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 7v6M12 17h.01"/></svg>',s:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'};
+let feedItems=[];
+function pushEv(ago){const k=Math.floor(rnd()*EV.length),s0=seed,l0=L;L="en";const en=EV[k]();const s1=seed;seed=s0;L="zh";const zh=EV[k]();seed=s1;L=l0;feedItems.unshift({en,zh,t:Date.now()-(ago||0)});feedItems=feedItems.slice(0,6);drawFeed()}
+function drawFeed(){const t=T[L];document.getElementById("feed").innerHTML=feedItems.map(f=>{const s=Math.round((Date.now()-f.t)/1000);
+  const ago=s<5?t.ago[0]:s<60?s+(L==="zh"?" ":" ")+t.ago[1]:Math.floor(s/60)+" "+t.ago[2];
+  const e=f[L];return `<div class="fe"><i style="color:${{f:"#f0716b",v:"#4cc38a"}[e[0]]||"#9b9ba1"}">${ICO[e[0]]}</i><div><b>${e[1]}</b><div class="m">${e[2]}</div></div><span class="t">${ago}</span></div>`}).join("")}
+function src(){const t=T[L];document.getElementById("src").innerHTML=t.src.map((s,i)=>`<span>${s} · ${[1,2,2,1,4,0][i]||"<1"} ${L==="zh"?"分钟前":"min ago"}</span>`).join("")}
+function i18n(){const t=T[L];document.querySelectorAll("[data-t]").forEach(e=>{if(t[e.dataset.t]!==undefined)e.textContent=t[e.dataset.t]});document.getElementById("app").classList.toggle("zh",L==="zh")}
+function all(){i18n();kpis();chart();mix();cities();inv();drawFeed();src()}
+document.querySelectorAll("#rng button").forEach(b=>{b.classList.toggle("on",+b.dataset.r===R);b.onclick=()=>{R=+b.dataset.r;document.querySelectorAll("#rng button").forEach(x=>x.classList.toggle("on",x===b));kpis();chart();mix();cities();inv()}});
+document.querySelectorAll("#lng button").forEach(b=>b.onclick=()=>{L=b.dataset.l;document.querySelectorAll("#lng button").forEach(x=>x.classList.toggle("on",x===b));all()});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(chart,150)});
+for(let i=0;i<6;i++)pushEv((6-i)*47000);
+all();setInterval(()=>pushEv(0),4200);setInterval(drawFeed,1000);
+
+function report(){const zh=L==="zh";
+  document.getElementById("repc").innerHTML=zh?`<span class="tag">第50周 · 2026年12月8日–14日</span><h3>Amperra 巴基斯坦 · 周报</h3><p style="color:#6f675d">致：总部 · 由 Beaver 提交</p>
+  <ul><li><b>净收入 581.2万卢比</b>，环比 +11.5%，连续第6周增长。</li><li><b>订单 1,342 笔</b>，客单价 4,331 卢比；经销商渠道占 44%，官方商城占 28%。</li><li>货到付款退货率降至 <b>6.8%</b>（−1.2 个百分点），WhatsApp 订单确认见效。</li><li>新增 <b>4 家经销商</b>（卡拉奇 2 家、拉合尔 1 家、拉瓦尔品第 1 家），共 46 家。</li><li>Beaver Verify 拦截 <b>147 件假货</b>，白沙瓦占比最高且尚无授权经销商，建议下周签约。</li><li>USB-C 扩展坞与 Watch S2 库存不足两周，建议本周补货。</li></ul>
+  <p><b>下周计划：</b>白沙瓦经销商签约；Watch S2 补货；启动拉合尔经销商促销。</p>
+  <button class="btn full" style="margin-top:12px" onclick="document.getElementById('rep').classList.remove('on');toast('报告已发送至总部')">发送至总部</button>`
+  :`<span class="tag">Week 50 · 8–14 Dec 2026</span><h3>Amperra Pakistan · Weekly report</h3><p style="color:#6f675d">To: Head office · From: Beaver</p>
+  <ul><li><b>Net revenue Rs 5.81M</b>, up 11.5% on last week, the sixth week of growth.</li><li><b>1,342 orders</b>, average order Rs 4,331; dealers 44%, own store 28%.</li><li>COD return rate down to <b>6.8%</b> (−1.2 pts) since WhatsApp order confirmation started.</li><li><b>4 new dealers</b> (Karachi 2, Lahore 1, Rawalpindi 1), 46 in total.</li><li>Beaver Verify caught <b>147 fakes</b>. Peshawar has the highest share and no authorised dealer yet; we sign one next week.</li><li>USB-C hub and Watch S2 are under two weeks of stock. Reorder this week.</li></ul>
+  <p><b>Next week:</b> sign a Peshawar dealer; restock Watch S2; start the Lahore dealer promotion.</p>
+  <button class="btn full" style="margin-top:12px" onclick="document.getElementById('rep').classList.remove('on');toast('Report sent to head office')">Send to head office</button>`;
+  document.getElementById("repc").classList.toggle("zh",zh);document.getElementById("rep").classList.add("on")}
+</script>
+</body>
+</html>
